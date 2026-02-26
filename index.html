@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamdul Resort — Achara, Sindhudurg</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Our CSS files — loaded in order -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/rooms.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/reviews.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- EmailJS SDK — must load before our script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ================================================
+       NAVBAR
+  ================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">🌿 Jamdul Resort</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+
+  <!-- ================================================
+       HERO SECTION
+  ================================================ -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+      <span class="hero-tagline">Achara · Sindhudurg · Maharashtra</span>
+      <h1>A <em>Hidden Gem</em><br/>on the Konkan Coast</h1>
+      <p class="hero-sub">
+        An island resort nestled in a serene coconut grove along Achara backwaters —
+        where the Konkan sea, fresh Malvani food, and pure silence restore the soul.
+      </p>
+      <a href="#rooms" class="btn">Explore Rooms</a>
+      <a href="#contact" class="btn btn-outline">Book a Stay</a>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       ABOUT STRIP
+  ================================================ -->
+  <div class="about-strip reveal-stagger">
+    <div class="strip-item">
+      <div class="strip-icon">🏝️</div>
+      <strong>Island Resort</strong>
+      <p>Set on a unique island connected by a small bridge</p>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🌊</div>
+      <strong>Achara Beach</strong>
+      <p>Pristine calm beach — just 5 min from your room</p>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🦞</div>
+      <strong>Malvani Cuisine</strong>
+      <p>Fresh fish thali & authentic Konkan meals daily</p>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">⭐</div>
+      <strong>4.5 Rated</strong>
+      <p>Top 10% on TripAdvisor — loved by families</p>
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       ROOMS & PRICING
+  ================================================ -->
+  <section id="rooms" class="rooms">
+    <div class="section-header reveal">
+      <p class="section-tag">Accommodations</p>
+      <h2>Choose Your Stay</h2>
+      <p>All rooms offer stunning backwater or garden views with warm Konkan hospitality</p>
+    </div>
+
+    <div class="rooms-grid reveal-stagger">
+
+      <!-- Room 1 -->
+      <div class="room-card">
+        <div class="room-img">
+          <span class="room-badge">Popular</span>
+          <!-- REPLACE with your photo: <img src="images/backwater-room.jpg" alt="Backwater View Room" /> -->
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt="Backwater View Room" />
+        </div>
+        <div class="room-info">
+          <h3>Backwater View Room</h3>
+          <p>Wake up to tranquil Achara backwaters with hammocks and a breezy verandah</p>
+          <ul class="amenities">
+            <li>👥 2 Guests</li>
+            <li>📶 Free WiFi</li>
+            <li>❄️ AC</li>
+            <li>🛁 Hot Water</li>
+          </ul>
+          <div class="room-footer">
+            <span class="price">₹4,500<small>/night</small></span>
+            <a href="#contact" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="room-card">
+        <div class="room-img">
+          <span class="room-badge gold">Best Value</span>
+          <!-- REPLACE with your photo: <img src="images/garden-cottage.jpg" alt="Garden Cottage" /> -->
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&q=80" alt="Garden Cottage" />
+        </div>
+        <div class="room-info">
+          <h3>Garden Cottage</h3>
+          <p>Cozy cottage surrounded by 3 acres of coconut groves — peaceful, green, and breezy</p>
+          <ul class="amenities">
+            <li>👥 2 Guests</li>
+            <li>📶 Free WiFi</li>
+            <li>🌿 Garden View</li>
+            <li>🍳 Breakfast</li>
+          </ul>
+          <div class="room-footer">
+            <span class="price">₹3,200<small>/night</small></span>
+            <a href="#contact" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="room-card">
+        <div class="room-img">
+          <!-- REPLACE with your photo: <img src="images/family-suite.jpg" alt="Family Suite" /> -->
+          <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=700&q=80" alt="Family Suite" />
+        </div>
+        <div class="room-info">
+          <h3>Family Suite</h3>
+          <p>Spacious suite for families — enjoy backwaters, ducks, and indoor games together</p>
+          <ul class="amenities">
+            <li>👥 4 Guests</li>
+            <li>📶 Free WiFi</li>
+            <li>❄️ AC</li>
+            <li>🎮 Indoor Games</li>
+          </ul>
+          <div class="room-footer">
+            <span class="price">₹7,500<small>/night</small></span>
+            <a href="#contact" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       GALLERY
+  ================================================ -->
+  <section id="gallery" class="gallery">
+    <div class="section-header reveal">
+      <p class="section-tag">Visual Tour</p>
+      <h2>A Glimpse of Paradise</h2>
+      <p>From backwater sunsets to Malvani feasts — every moment here is a memory</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item large">
+        <!-- REPLACE: <img src="images/backwater-sunset.jpg" alt="Backwater Sunset"> -->
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" alt="Backwater Sunset" />
+        <div class="gallery-overlay"><span class="gallery-label">🌅 Backwater Sunset</span></div>
+      </div>
+      <div class="gallery-item">
+        <!-- REPLACE: <img src="images/coconut-grove.jpg" alt="Coconut Grove"> -->
+        <img src="https://images.unsplash.com/photo-1598928636135-d146006ff4be?w=600&q=80" alt="Coconut Grove" />
+        <div class="gallery-overlay"><span class="gallery-label">🌴 Coconut Grove</span></div>
+      </div>
+      <div class="gallery-item">
+        <!-- REPLACE: <img src="images/malvani-food.jpg" alt="Malvani Cuisine"> -->
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Malvani Cuisine" />
+        <div class="gallery-overlay"><span class="gallery-label">🦞 Malvani Fish Thali</span></div>
+      </div>
+      <div class="gallery-item">
+        <!-- REPLACE: <img src="images/achara-beach.jpg" alt="Achara Beach"> -->
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Achara Beach" />
+        <div class="gallery-overlay"><span class="gallery-label">🏖️ Achara Beach</span></div>
+      </div>
+      <div class="gallery-item large">
+        <!-- REPLACE: <img src="images/resort-grounds.jpg" alt="Resort Grounds"> -->
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=80" alt="Resort Grounds" />
+        <div class="gallery-overlay"><span class="gallery-label">🌿 Resort Grounds</span></div>
+      </div>
+      <div class="gallery-item">
+        <!-- REPLACE: <img src="images/hammock.jpg" alt="Hammock by Water"> -->
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt="Relax & Unwind" />
+        <div class="gallery-overlay"><span class="gallery-label">🛎️ Relax & Unwind</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       GUEST REVIEWS
+  ================================================ -->
+  <section id="reviews" class="testimonials">
+    <div class="section-header reveal">
+      <p class="section-tag">Guest Reviews</p>
+      <h2>What Our Guests Say</h2>
+      <p>Rated 4.5/5 on TripAdvisor — Top 10% of hotels in Malvan</p>
+    </div>
+
+    <div class="testimonials-grid reveal-stagger">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>Best time spent. Full unwinding. Serene backwaters and good food! Clean surroundings, delicious Malvani cuisine. Beach nearby is very clean with very clean waters.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">🧑</div>
+          <div>
+            <div class="reviewer-name">Vasant T.</div>
+            <div class="reviewer-loc">📍 Mumbai · TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>Hidden gem at Achara! Beautiful, relaxing, clean, value for money. Friendly team with smiles. Fresh food made on request. My personal recommendation — don't miss long weekends here!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <div class="reviewer-name">Priya M.</div>
+            <div class="reviewer-loc">📍 Pune · TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>Very peaceful, good service, good Malvani food, Table Tennis and Carrom. Backwaters touching the property. Beach is 10 minutes walk. Go for the serene and blissful feeling!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👨</div>
+          <div>
+            <div class="reviewer-name">Ganesh R.</div>
+            <div class="reviewer-loc">📍 Navi Mumbai · TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       CONTACT & BOOKING
+  ================================================ -->
+  <section id="contact" class="contact">
+    <div class="section-header light reveal">
+      <p class="section-tag">Reservations</p>
+      <h2>Book Your Stay</h2>
+      <p>Fill the form and we'll confirm within 24 hours. Or call us directly!</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+      <!-- Left: Info + Map -->
+      <div class="contact-info">
+        <h3>Resort Details</h3>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Address</strong>
+            <span>Jamdulwadi, Achara Road, Taluka Malvan,<br/>Sindhudurg, Maharashtra 416614</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone</strong>
+            <span>+91 78751 87264</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Timings</strong>
+            <span>Check-in: 12:00 PM · Check-out: 11:00 AM</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🌐</div>
+          <div class="info-text">
+            <strong>Network</strong>
+            <span>BSNL & Vodafone available on property</span>
+          </div>
+        </div>
+
+        <!--
+          GOOGLE MAPS:
+          1. Go to maps.google.com
+          2. Search "Jamdul Resort Achara Sindhudurg"
+          3. Share > Embed a map > Copy iframe
+          4. Replace the iframe below with your copied code
+        -->
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3801.123456789!2d73.44102!3d16.20240!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc0025a7f9a1c37%3A0xd5e3be9f2df98a4!2sJamdul%20Resort!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            height="220"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Right: Booking Form -->
+      <form class="booking-form" id="bookingForm">
+        <h3>Send a Booking Request</h3>
+        <p>We'll reply with confirmed reservation details</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of Guests *</label>
+            <select id="guests" required>
+              <option value="">Select</option>
+              <option>1</option><option>2</option>
+              <option>3</option><option>4</option><option>5+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkin">Check-in Date *</label>
+            <input type="date" id="checkin" required />
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out Date *</label>
+            <input type="date" id="checkout" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="room">Room Type *</label>
+          <select id="room" required>
+            <option value="">Select a room</option>
+            <option value="Backwater View Room — ₹4,500/night">Backwater View Room — ₹4,500/night</option>
+            <option value="Garden Cottage — ₹3,200/night">Garden Cottage — ₹3,200/night</option>
+            <option value="Family Suite — ₹7,500/night">Family Suite — ₹7,500/night</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Special Requests</label>
+          <textarea id="message" rows="3" placeholder="Anniversary, early check-in, dietary needs..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full" id="submitBtn">
+          Send Booking Request ✉️
+        </button>
+        <p class="form-note">★ We confirm all bookings within 24 hours via email</p>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-footer">🌿 Jamdul Resort</div>
+        <p>A unique island resort set amidst coconut groves along Achara backwaters, Sindhudurg — developed for stress-free family outings since 2015.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#rooms">Rooms & Pricing</a></li>
+          <li><a href="#gallery">Photo Gallery</a></li>
+          <li><a href="#reviews">Guest Reviews</a></li>
+          <li><a href="#contact">Book a Stay</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Nearby</h4>
+        <ul>
+          <li><a href="#">Achara Beach</a></li>
+          <li><a href="#">Sindhudurg Fort</a></li>
+          <li><a href="#">Kunkeshwar Temple</a></li>
+          <li><a href="#">Tarkarli Beach</a></li>
+          <li><a href="#">Vijaydurg Fort</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Jamdul Resort, Achara, Sindhudurg. All rights reserved.</p>
+      <p class="footer-rating">⭐ 4.5 / 5 on TripAdvisor · #4 in Malvan</p>
+    </div>
+  </footer>
+
+
+  <!-- ================================================
+       JAVASCRIPT FILES — always at the bottom of body
+       Load config first, then utilities, then main logic
+  ================================================ -->
+  <script src="js/config.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/datepicker.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/toast.js"></script>
+
+</body>
+</html>

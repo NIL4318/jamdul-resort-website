@@ -1,0 +1,42 @@
+/* ================================================
+   variables.css
+   
+   WHY THIS FILE EXISTS:
+   All colors, fonts, sizes live here as "variables".
+   If the client wants to change the brand color,
+   you change ONE line here — and it updates everywhere!
+
+   Usage: var(--ocean) anywhere in other CSS files
+================================================ */
+
+:root {
+  /* Brand Colors */
+  --ocean:       #1b5e75;
+  --ocean-dark:  #0d3d4f;
+  --ocean-mid:   #2a7a96;
+  --ocean-light: #5ba3bc;
+
+  /* Sand / Warm Tones */
+  --sand:        #f7f0e3;
+  --sand-dark:   #ecdfc6;
+
+  /* Gold Accent */
+  --gold:        #c8a84b;
+  --gold-light:  #e2c97e;
+
+  /* Neutral */
+  --white:       #ffffff;
+  --text-dark:   #1a2332;
+  --text-mid:    #4a5a6a;
+  --text-light:  #7a8a98;
+
+  /* Spacing & Shape */
+  --radius:      16px;
+  --radius-sm:   10px;
+  --radius-lg:   24px;
+
+  /* Shadows */
+  --shadow-sm:   0 4px 20px rgba(0,0,0,0.07);
+  --shadow-md:   0 10px 40px rgba(0,0,0,0.12);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.18);
+}

@@ -1,0 +1,116 @@
+/* ================================================
+   navbar.css
+
+   The navbar starts transparent over the hero,
+   then becomes a solid white bar when the user
+   scrolls down. JS adds the .scrolled class.
+================================================ */
+
+.navbar {
+  position: fixed;       /* stays at top while scrolling */
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 64px;
+  z-index: 1000;         /* always above all other content */
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+/* JS adds this class when user scrolls past 60px */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  padding: 14px 64px;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.09);
+}
+
+/* Logo */
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  transition: color 0.4s;
+}
+
+.navbar.scrolled .logo {
+  color: var(--ocean);
+}
+
+/* Nav Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 38px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.navbar.scrolled .nav-links a {
+  color: var(--text-mid);
+}
+
+/* Animated underline on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--white); }
+.navbar.scrolled .nav-links a:hover { color: var(--ocean); }
+
+/* "Book Now" pill button in nav */
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--white) !important;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+}
+
+.nav-cta:hover {
+  background: #b8943b !important;
+  transform: translateY(-1px);
+}
+
+.nav-cta::after { display: none !important; } /* no underline on this one */
+
+/* Hamburger — hidden on desktop, visible on mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.navbar.scrolled .hamburger span {
+  background: var(--ocean);
+}
+
+/* Hamburger → X animation when open */
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }

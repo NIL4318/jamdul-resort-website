@@ -1,0 +1,164 @@
+/* ================================================
+   hero.css
+
+   The full-screen hero section with:
+   - Background image (replace URL with your photo)
+   - Dark overlay gradient for text readability
+   - Slow zoom animation on the background
+   - Scroll indicator at the bottom
+================================================ */
+
+.hero {
+  height: 100vh;       /* full screen height */
+  min-height: 680px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Background Image Layer
+   HOW TO USE YOUR OWN PHOTO:
+   Change the url() to your image path
+   Example: url('../images/hero-beach.jpg')
+*/
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=80')
+    center / cover no-repeat;
+  animation: heroZoom 14s ease-in-out infinite alternate;
+}
+
+/* Dark gradient overlay so text stays readable */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 61, 79, 0.50) 0%,
+    rgba(13, 61, 79, 0.65) 60%,
+    rgba(13, 61, 79, 0.85) 100%
+  );
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.12); }
+}
+
+/* Text Content */
+.hero-content {
+  position: relative;
+  z-index: 2;           /* sits above the bg and overlay */
+  max-width: 780px;
+  padding: 0 24px;
+  animation: fadeUp 1.2s ease both;
+}
+
+.hero-tagline {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  padding: 8px 20px;
+  border: 1px solid rgba(200, 168, 75, 0.4);
+  border-radius: 50px;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: var(--white);
+  line-height: 1.08;
+  margin-bottom: 22px;
+  font-style: italic;
+}
+
+/* The golden word in the heading */
+.hero-content h1 em {
+  font-style: normal;
+  color: var(--gold-light);
+}
+
+.hero-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 42px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Scroll Indicator at bottom */
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* About Strip below hero */
+.about-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--ocean-dark);
+}
+
+.strip-item {
+  padding: 38px 28px;
+  text-align: center;
+  color: var(--white);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.strip-item:last-child { border-right: none; }
+.strip-item:hover { background: rgba(255, 255, 255, 0.07); }
+
+.strip-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.strip-item strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.strip-item p {
+  font-size: 0.78rem;
+  opacity: 0.65;
+  line-height: 1.5;
+}

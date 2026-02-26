@@ -1,0 +1,68 @@
+/* ================================================
+   gallery.css
+
+   Asymmetric grid layout — some items span 2 columns.
+   Overlay text slides up from bottom on hover.
+   Images zoom slightly on hover.
+================================================ */
+
+.gallery {
+  padding: 110px 60px;
+  background: var(--white);
+}
+
+/* CSS Grid — 3 columns, 2 rows of fixed height */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 14px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Each photo cell */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* "large" items span across 2 columns */
+.gallery-item.large {
+  grid-column: span 2;
+}
+
+/* Zoom image on hover */
+.gallery-item img {
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+/* Dark overlay that fades in on hover */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 61, 79, 0.75) 0%, transparent 55%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-label {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}

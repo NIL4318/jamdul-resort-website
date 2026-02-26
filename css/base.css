@@ -1,0 +1,154 @@
+/* ================================================
+   base.css
+
+   WHY THIS FILE EXISTS:
+   These are the "foundation" styles used globally —
+   resets, typography, buttons, and the section-header
+   pattern that every section reuses.
+================================================ */
+
+/* ----------------------------
+   RESET
+   Removes inconsistent default
+   styles across browsers
+---------------------------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth jump when clicking nav links */
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  overflow-x: hidden; /* no horizontal scroll ever */
+}
+
+/* Headings use the serif font for elegance */
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* All images fill their container without stretching */
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ----------------------------
+   BUTTONS
+   We create reusable classes:
+   .btn          → base style
+   .btn-outline  → transparent
+   .btn-gold     → gold color
+   .btn-sm       → smaller size
+   .btn-full     → full width
+---------------------------- */
+.btn {
+  display: inline-block;
+  padding: 14px 34px;
+  background: var(--ocean);
+  color: var(--white);
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  border: 2px solid var(--ocean);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--ocean-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(27, 94, 117, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.7);
+  margin-left: 14px;
+}
+
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--ocean);
+  border-color: var(--white);
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.btn-gold:hover {
+  background: #b8943b;
+  border-color: #b8943b;
+  box-shadow: 0 8px 28px rgba(200, 168, 75, 0.4);
+}
+
+.btn-sm {
+  padding: 10px 22px;
+  font-size: 0.82rem;
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  font-size: 1rem;
+}
+
+/* ----------------------------
+   SECTION HEADER
+   This pattern is reused in
+   every section of the page
+---------------------------- */
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem); /* fluid: scales between screen sizes */
+  color: var(--text-dark);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-header p {
+  color: var(--text-light);
+  font-size: 1rem;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Light variant for dark background sections */
+.section-header.light h2       { color: var(--white); }
+.section-header.light p        { color: rgba(255, 255, 255, 0.75); }
+.section-header.light .section-tag { color: var(--gold-light); }
